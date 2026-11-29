@@ -1,7 +1,27 @@
 {
   "source": "https://www.fjord1.no/trafikkmeldingar",
-  "fetchedAt": "2026-11-29T10:13:04.985125+00:00",
+  "fetchedAt": "2026-11-29T18:40:46.392361+00:00",
   "messages": [
+    {
+      "id": "RG9tYWluQ29udGVudDoyMjU2MjY5Mw==",
+      "heading": "Breistein - Valestrand",
+      "text": "Rute 1036 Breistein - Valestrand: Sambandet er framleis innstilt pga. tekniske problem. Ein ventar på servicepersonell, det må påreknast at sambandet vil bli innstilt resten av kvelden og i morgon tidlig. Mvh Fjord1 på vegner av Skyss.",
+      "publishedAt": "2026-11-29T15:59:52+01:00",
+      "validFrom": "2026-11-29T14:59:52+00:00",
+      "validTo": "2026-11-30T14:58:28+00:00",
+      "countyNumber": 12,
+      "connectionNumber": 1036,
+      "important": false,
+      "severity": "cancelled",
+      "isRoute1136": false,
+      "isLocal": false,
+      "isRouteControl": false,
+      "routeMode": "1136",
+      "routeWindow": null,
+      "activateAt": null,
+      "vessel": null,
+      "routeSwitch": null
+    },
     {
       "id": "RG9tYWluQ29udGVudDoyMjU1MzQwMA==",
       "heading": "Stårheim-Isane",
