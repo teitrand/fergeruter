@@ -1,6 +1,6 @@
 {
   "source": "https://www.fjord1.no/trafikkmeldingar",
-  "fetchedAt": "2026-11-28T21:17:28.905715+00:00",
+  "fetchedAt": "2026-11-29T02:08:03.467099+00:00",
   "messages": [
     {
       "id": "RG9tYWluQ29udGVudDoyMjU1MzQwMA==",
@@ -143,7 +143,7 @@
       "routeSwitch": null
     },
     {
-      "id": "RG9tYWluQ29udGVudDoyMjU0MjQ0OQ==",
+      "id": "RG9tYWluQ29udGVudDoyMjU1NjU3MA==",
       "heading": "Edøya-Sandvika",
       "text": "Rute 1064 Edøya - Sandvika: Det vert normal drift fra rutestart, Lørdag 28.Nov.",
       "publishedAt": "2026-11-28T00:06:34+01:00",
@@ -163,7 +163,7 @@
       "routeSwitch": null
     },
     {
-      "id": "RG9tYWluQ29udGVudDoyMjU0MTQ0MA==",
+      "id": "RG9tYWluQ29udGVudDoyMjU1NjU3MQ==",
       "heading": "Mortavika-Arsvågen",
       "text": "Rute 1130 Arsvågen - Mortavika: Det er no normal drift i sambandet. Det jobbast med å løyse eit teknisk problem, enkelte avgangar laurdag kan og bli innstilt. Ein vil sende ny driftsmelding om det vert aktuelt.",
       "publishedAt": "2026-11-27T22:42:36+01:00",
@@ -183,7 +183,7 @@
       "routeSwitch": null
     },
     {
-      "id": "RG9tYWluQ29udGVudDoyMjU0MTMzMQ==",
+      "id": "RG9tYWluQ29udGVudDoyMjU1NjU3Mg==",
       "heading": "Edøya-Sandvika",
       "text": "Rute 1064 Edøya - Sandvika: Avgangane 23:15 og 00:15 frå Sandvika samt 23:45 frå Edøya vert innstilt grunna driftsproblem.",
       "publishedAt": "2026-11-27T22:33:34+01:00",
@@ -203,7 +203,7 @@
       "routeSwitch": null
     },
     {
-      "id": "RG9tYWluQ29udGVudDoyMjUzODk5OA==",
+      "id": "RG9tYWluQ29udGVudDoyMjU1NjU3Mw==",
       "heading": "Mortavika-Arsvågen",
       "text": "Rute 1130 Arsvågen - Mortavika: Grunna driftsproblem er A ruta inntil videre 27. november. Det vil si xx30 fra Arsvågen og xx00 fra Mortavika. Ny oppdatering innen kl 2230",
       "publishedAt": "2026-11-27T19:30:50+01:00",
@@ -223,7 +223,7 @@
       "routeSwitch": null
     },
     {
-      "id": "RG9tYWluQ29udGVudDoyMjUzMzYyMQ==",
+      "id": "RG9tYWluQ29udGVudDoyMjU1NjU3NA==",
       "heading": "Mortavika-Arsvågen",
       "text": "Rute 1130 Arsvågen - Mortavika: Grunna driftsproblem er A ruta inntil videre 27. november. Det vil si xx30 fra Arsvågen og xx00 fra Mortavika. Ny oppdatering innen kl 2000",
       "publishedAt": "2026-11-27T14:06:51+01:00",
@@ -243,7 +243,7 @@
       "routeSwitch": null
     },
     {
-      "id": "RG9tYWluQ29udGVudDoyMjUzMDQyMQ==",
+      "id": "RG9tYWluQ29udGVudDoyMjU1NjU3NQ==",
       "heading": "Hareid-Sulesund",
       "text": "Rute 1068 Hareid - Sulesund: Grunna teknisk problem vert følgjande avgangar innstilt: 12:20 frå Hareid, og 12:50 frå Sulesund.",
       "publishedAt": "2026-11-27T11:15:17+01:00",
@@ -263,7 +263,7 @@
       "routeSwitch": null
     },
     {
-      "id": "RG9tYWluQ29udGVudDoyMjUyNzAyOA==",
+      "id": "RG9tYWluQ29udGVudDoyMjU1NjU3Ng==",
       "heading": "Mortavika-Arsvågen",
       "text": "Rute 1130 Arsvågen - Mortavika: Grunna driftsproblem vert A ruta innstilt fra 0830 og inntil videre 27. november. Det vil si xx30 fra Arsvågen og xx00 fra Mortavika. Ny oppdatering innen 1200",
       "publishedAt": "2026-11-27T08:35:32+01:00",
@@ -283,7 +283,7 @@
       "routeSwitch": null
     },
     {
-      "id": "RG9tYWluQ29udGVudDoyMjUyNjAxMQ==",
+      "id": "RG9tYWluQ29udGVudDoyMjU1NjU3Nw==",
       "heading": "Lavik - Oppedal",
       "text": "Rute 1045 Lavik - Oppedal: Grunna driftsproblem vert følgjande avgangar innstilt: frå Lavik kl 08:15 og frå Oppdal kl 08:45. Normal drift etter det.",
       "publishedAt": "2026-11-27T07:45:57+01:00",
