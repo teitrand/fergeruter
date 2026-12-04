@@ -1,6 +1,6 @@
 {
   "keptDays": 7,
-  "updatedAt": "2026-12-04T09:07:42.976099+01:00",
+  "updatedAt": "2026-12-04T09:37:41.576019+01:00",
   "days": {
     "2026-11-28": [
       {
@@ -500,6 +500,15 @@
         "status": "skipped",
         "observedAt": "2026-12-04T08:37:40.527719+01:00",
         "skippedAt": "2026-12-04T08:37:40.527719+01:00"
+      },
+      {
+        "id": "MOR:ServiceJourney:1136_107_9150000046366613",
+        "from": "Sæbø",
+        "to": "Trandal",
+        "departure": "09:20:00",
+        "status": "booked",
+        "observedAt": "2026-12-04T09:20:03+01:00",
+        "evidence": "departed"
       }
     ]
   }
