@@ -1,7 +1,27 @@
 {
   "source": "https://www.fjord1.no/trafikkmeldingar",
-  "fetchedAt": "2026-12-05T12:41:00.379842+00:00",
+  "fetchedAt": "2026-12-05T20:52:47.962139+00:00",
   "messages": [
+    {
+      "id": "RG9tYWluQ29udGVudDoyMjYyNzcxNg==",
+      "heading": "Rysjedalsvika-Rutledal-Krakhella",
+      "text": "Rute 1042 Rysjedalsvika - Rutledal - Krakhella: Det er no normal drift i sambandet med anløp av Losna. Mvh Fjord1 på vegner av Skyss.",
+      "publishedAt": "2026-12-05T19:49:47+01:00",
+      "validFrom": "2026-12-05T18:49:47+00:00",
+      "validTo": "2026-12-06T18:48:56+00:00",
+      "countyNumber": 14,
+      "connectionNumber": 321,
+      "important": false,
+      "severity": "normal",
+      "isRoute1136": false,
+      "isLocal": false,
+      "isRouteControl": false,
+      "routeMode": "1136",
+      "routeWindow": null,
+      "activateAt": null,
+      "vessel": null,
+      "routeSwitch": null
+    },
     {
       "id": "RG9tYWluQ29udGVudDoyMjYyNTQwNA==",
       "heading": "Oldeide-Måløy",
