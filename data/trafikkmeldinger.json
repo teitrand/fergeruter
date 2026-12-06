@@ -1,7 +1,27 @@
 {
   "source": "https://www.fjord1.no/trafikkmeldingar",
-  "fetchedAt": "2026-12-06T01:55:34.596205+00:00",
+  "fetchedAt": "2026-12-06T09:35:03.463337+00:00",
   "messages": [
+    {
+      "id": "RG9tYWluQ29udGVudDoyMjYzMjQwNA==",
+      "heading": "Hufthamar - Krokeide",
+      "text": "Rute 1022 Hufthamar - Krokeide: B-ruta har ca 15 min forsinkelse. Denne vil gradvis bli innhenta i løpet av dagen. Mvh Fjord1 på vegner av Skyss.",
+      "publishedAt": "2026-12-06T10:26:29+01:00",
+      "validFrom": "2026-12-06T09:26:29+00:00",
+      "validTo": "2026-12-07T09:26:06+00:00",
+      "countyNumber": 12,
+      "connectionNumber": 161,
+      "important": false,
+      "severity": "delay",
+      "isRoute1136": false,
+      "isLocal": false,
+      "isRouteControl": false,
+      "routeMode": "1136",
+      "routeWindow": null,
+      "activateAt": null,
+      "vessel": null,
+      "routeSwitch": null
+    },
     {
       "id": "RG9tYWluQ29udGVudDoyMjYyNzcxNg==",
       "heading": "Rysjedalsvika-Rutledal-Krakhella",
@@ -23,7 +43,7 @@
       "routeSwitch": null
     },
     {
-      "id": "RG9tYWluQ29udGVudDoyMjYyNTQwNA==",
+      "id": "RG9tYWluQ29udGVudDoyMjYzMjQ1NA==",
       "heading": "Oldeide-Måløy",
       "text": "Rute 1039 Måløy - Oldeide: Det vert normal drift i sambandet frå kl. 09:50. Mvh Fjord1 på vegner av Skyss.",
       "publishedAt": "2026-12-05T09:16:04+01:00",
@@ -43,7 +63,7 @@
       "routeSwitch": null
     },
     {
-      "id": "RG9tYWluQ29udGVudDoyMjYyNTIxMQ==",
+      "id": "RG9tYWluQ29udGVudDoyMjYzMjQ1NQ==",
       "heading": "Oldeide-Måløy",
       "text": "Rute 1039 Måløy - Oldeide: Grunna dårleg ver vert sambandet innstilt frå og med avgang kl 08:30 frå Måløy og inntil vidare. Mvh Fjord1 på vegner av Skyss.",
       "publishedAt": "2026-12-05T08:12:05+01:00",
@@ -63,7 +83,7 @@
       "routeSwitch": null
     },
     {
-      "id": "RG9tYWluQ29udGVudDoyMjYyNTEyMA==",
+      "id": "RG9tYWluQ29udGVudDoyMjYzMjQ1Ng==",
       "heading": "Rysjedalsvika-Rutledal-Krakhella",
       "text": "Rute 1042 Rysjedalsvika - Rutledal - Krakhella: Grunna dårleg vær kan anløp til/frå Losna ferjekai bli innstilt på kort varsel. Mvh Fjord1 på vegner av Skyss.",
       "publishedAt": "2026-12-05T07:41:45+01:00",
@@ -79,6 +99,46 @@
       "routeMode": "1136",
       "routeWindow": null,
       "activateAt": null,
+      "vessel": null,
+      "routeSwitch": null
+    },
+    {
+      "id": "RG9tYWluQ29udGVudDoyMjYzMjQ1Nw==",
+      "heading": "Bergen - Florø - Måløy - Selje",
+      "text": "Rute 2070 Bergen-Florø-Måløy-Selje: Sørgåande hurtigbåt til Bergen er ca 30 min forseinka i henhold til oppsatt rutetid. Mvh Fjord1 på vegner av Skyss.",
+      "publishedAt": "2026-12-04T19:11:44+01:00",
+      "validFrom": "2026-12-04T18:11:44+00:00",
+      "validTo": "2026-12-05T18:10:36+00:00",
+      "countyNumber": 14,
+      "connectionNumber": 190,
+      "important": false,
+      "severity": "info",
+      "isRoute1136": false,
+      "isLocal": false,
+      "isRouteControl": false,
+      "routeMode": "1136",
+      "routeWindow": null,
+      "activateAt": null,
+      "vessel": null,
+      "routeSwitch": null
+    },
+    {
+      "id": "RG9tYWluQ29udGVudDoyMjYzMjQ1OA==",
+      "heading": "Stårheim-Isane",
+      "text": "Rute 1038 Stårheim - Isane: Det vert normal drift i sambandet frå kl. 17.50 frå Isane. Mvh Fjord1 på vegner av Skyss.",
+      "publishedAt": "2026-12-04T17:19:32+01:00",
+      "validFrom": "2026-12-04T16:19:32+00:00",
+      "validTo": "2026-12-05T16:18:29+00:00",
+      "countyNumber": 14,
+      "connectionNumber": 814,
+      "important": false,
+      "severity": "normal",
+      "isRoute1136": false,
+      "isLocal": false,
+      "isRouteControl": false,
+      "routeMode": "1136",
+      "routeWindow": null,
+      "activateAt": "17:50:00",
       "vessel": null,
       "routeSwitch": null
     },
