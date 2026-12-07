@@ -1,7 +1,27 @@
 {
   "source": "https://www.fjord1.no/trafikkmeldingar",
-  "fetchedAt": "2026-12-07T00:07:55.681146+00:00",
+  "fetchedAt": "2026-12-07T07:53:37.131336+00:00",
   "messages": [
+    {
+      "id": "RG9tYWluQ29udGVudDoyMjYzODM0Nw==",
+      "heading": "Kleppestø - Bergen",
+      "text": "Rute 490 Kleppestø - Bergen: Grunna driftsproblem vert følgjande avgangar innstilt: Fra Kleppestø.. kl 0803 og avg 0820 Fra Strandkaien Mvh Fjord1 på vegner av Skyss.",
+      "publishedAt": "2026-12-07T08:01:06+01:00",
+      "validFrom": "2026-12-07T07:01:06+00:00",
+      "validTo": "2026-12-08T06:59:53+00:00",
+      "countyNumber": 12,
+      "connectionNumber": 490,
+      "important": false,
+      "severity": "cancelled",
+      "isRoute1136": false,
+      "isLocal": false,
+      "isRouteControl": false,
+      "routeMode": "1136",
+      "routeWindow": null,
+      "activateAt": null,
+      "vessel": null,
+      "routeSwitch": null
+    },
     {
       "id": "RG9tYWluQ29udGVudDoyMjYzMjQwNA==",
       "heading": "Hufthamar - Krokeide",
