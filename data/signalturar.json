@@ -1,6 +1,6 @@
 {
   "keptDays": 7,
-  "updatedAt": "2026-12-11T17:07:44.955589+01:00",
+  "updatedAt": "2026-12-11T17:37:41.998286+01:00",
   "days": {
     "2026-12-05": [
       {
@@ -589,6 +589,15 @@
         "departure": "16:25:00",
         "status": "booked",
         "observedAt": "2026-12-11T16:25:00+01:00",
+        "evidence": "departed"
+      },
+      {
+        "id": "MOR:ServiceJourney:1136_119_9150000046318704",
+        "from": "Skår",
+        "to": "Sæbø",
+        "departure": "17:10:00",
+        "status": "booked",
+        "observedAt": "2026-12-11T17:11:03+01:00",
         "evidence": "departed"
       }
     ]
