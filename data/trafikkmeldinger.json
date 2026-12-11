@@ -1,7 +1,27 @@
 {
   "source": "https://www.fjord1.no/trafikkmeldingar",
-  "fetchedAt": "2026-12-10T23:59:30.178672+00:00",
+  "fetchedAt": "2026-12-11T13:46:02.456087+00:00",
   "messages": [
+    {
+      "id": "RG9tYWluQ29udGVudDoyMjY3MjQ2NQ==",
+      "heading": "Leirvåg - Sløvåg",
+      "text": "Rute 1029 Leirvåg - Sløvåg: Frå måndag 14. desember til torsdag 17. desember blir det utført arbeid på ferjebrua i Sløvåg. Arbeidet medfører at berre eitt køyrefelt kan nyttast ved ombord- og ilandkøyring. Lasting og lossing kan difor ta lengre tid enn normalt. Mvh Fjord1 på vegner av Skyss.",
+      "publishedAt": "2026-12-11T07:20:36+01:00",
+      "validFrom": "2026-12-11T06:20:36+00:00",
+      "validTo": "2026-12-12T06:19:59+00:00",
+      "countyNumber": 12,
+      "connectionNumber": 1122,
+      "important": false,
+      "severity": "info",
+      "isRoute1136": false,
+      "isLocal": false,
+      "isRouteControl": false,
+      "routeMode": "1136",
+      "routeWindow": null,
+      "activateAt": null,
+      "vessel": null,
+      "routeSwitch": null
+    },
     {
       "id": "RG9tYWluQ29udGVudDoyMjY2ODUwMg==",
       "heading": "Levanger - Hokstad",
