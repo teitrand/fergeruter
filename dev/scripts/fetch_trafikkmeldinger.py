@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Hent trafikkmeldingar frå Fjord1 sitt Ibexa-API og lagre som JSON."""
+"""Hent trafikkmeldingar frå Fjord1 si trafikkmeldingsside og lagre som JSON."""
 
 from __future__ import annotations
 
-import base64
+import html
 import json
 import re
 import sys
@@ -13,12 +13,11 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-# www.fjord1.no/graphql svarar 404. Trafikkmeldingane er Ibexa-typen
-# traffic_message og kan søkjast anonymt via REST-viewet under.
-REST_URL = "https://www.fjord1.no/api/ezp/v2/views"
+# www.fjord1.no/graphql svarar 404, og Ibexa REST-API-et (/api/ezp/v2/views)
+# krev innlogging sidan 14.12.2026 (HTTP 401). Den offentlege sida
+# /trafikkmeldingar viser meldingane ferdig i HTML-en, så vi les dei derifrå.
 SOURCE_URL = "https://www.fjord1.no/trafikkmeldingar"
-PAGE_SIZE = 50
-MAX_MESSAGES = 500
+COUNT_URL = "https://www.fjord1.no/traffic-message-count"
 OSLO = ZoneInfo("Europe/Oslo")
 ROUTE_RE = re.compile(r"\b1136\b|trandal|standal|valderøy|store kalvøy|sæbø|skår", re.I)
 # Hjørundfjorden (1136 Standal-Trandal-Sæbø-Skår, 1135 Sæbø-Leknes) pluss
@@ -343,108 +342,119 @@ def normalize_node(node: dict) -> dict:
     }
 
 
-def content_id_to_message_id(content_id: int | str) -> str:
-    """Same id-format som det gamle GraphQL-svaret (base64 av DomainContent:<id>)."""
-    raw = f"DomainContent:{content_id}".encode("utf-8")
-    return base64.b64encode(raw).decode("ascii")
+LIST_MARKER = "bm-trafficmessages"
+MESSAGE_START = '<div class="view-type view-type-standard traffic-message">'
+HEADING_RE = re.compile(r'fjord1-alert__header">(.*?)</h3>', re.S)
+CONTENT_RE = re.compile(r'fjord1-alert__content">(.*?)</div>', re.S)
+FOOTER_RE = re.compile(r'fjord1-alert__footer">(.*?)</div>', re.S)
+FOOTER_DATE_RE = re.compile(r"(\d{1,2}\.\d{1,2}\.\d{4}),?\s*(?:kl\.?\s*)?(\d{1,2}:\d{2}(?::\d{2})?)")
 
 
-def _as_list(value) -> list:
-    if value is None:
-        return []
-    if isinstance(value, list):
-        return value
-    return [value]
+def html_to_text(fragment: str) -> str:
+    """Teksten i eit HTML-fragment, med linjeskift for <br> og avsnitt."""
+    fragment = re.sub(r"<br\s*/?>|</p>", "\n", fragment or "", flags=re.I)
+    fragment = re.sub(r"<[^>]+>", "", fragment)
+    return html.unescape(fragment).strip()
 
 
-def _timestamp(value) -> int | None:
-    if isinstance(value, dict):
-        ts = value.get("timestamp")
-        return ts if isinstance(ts, int) else None
-    return None
+def page_date(footer: str) -> str:
+    """«16.12.2026, kl. 15:21» frå sidefoten blir «16.12.2026 15:21»."""
+    match = FOOTER_DATE_RE.search(footer or "")
+    return f"{match.group(1)} {match.group(2)}" if match else ""
 
 
-def node_from_content(content: dict) -> dict:
-    """Map eit Ibexa traffic_message-objekt til noden normalize_node forventar."""
-    version = (content.get("CurrentVersion") or {}).get("Version") or {}
-    fields = _as_list((version.get("Fields") or {}).get("field"))
-    values = {
-        field.get("fieldDefinitionIdentifier"): field.get("fieldValue")
-        for field in fields
-        if isinstance(field, dict)
-    }
-    heading = values.get("heading") or ""
-    text = values.get("content") or ""
-    date_str = values.get("date") or ""
-    return {
-        "id": content_id_to_message_id(content["_id"]),
-        "heading": heading if isinstance(heading, str) else str(heading),
-        "countyNumber": values.get("county_number"),
-        "connectionNumber": values.get("connection_number"),
-        "date": date_str if isinstance(date_str, str) else "",
-        "content": text if isinstance(text, str) else str(text),
-        "importantMessage": bool(values.get("important_message")),
-        "validFrom": {"timestamp": _timestamp(values.get("valid_from"))},
-        "validTo": {"timestamp": _timestamp(values.get("valid_to"))},
-    }
+def live_message_id(heading: str, text: str) -> str:
+    """Stabil id for meldingar frå sida (som liveMessageId i appen), sidan sida ikkje viser Fjord1 sin id."""
+    key = f"{compact_message_text(heading)}|{compact_message_text(text)}"
+    value = 0
+    for char in key:
+        value = (value * 31 + ord(char)) & 0xFFFFFFFF
+    return f"live:{value:x}"
 
 
-def fetch_view_page(offset: int, timeout: int) -> dict:
-    payload = json.dumps(
-        {
-            "ViewInput": {
-                "identifier": "trafikkmeldingar",
-                "Query": {
-                    "Filter": {"ContentTypeIdentifierCriterion": "traffic_message"},
-                    "limit": PAGE_SIZE,
-                    "offset": offset,
-                },
+def nodes_from_page(page: str) -> list[dict]:
+    """Meldingane på trafikkmeldingssida, på same form som normalize_node forventar."""
+    if LIST_MARKER not in (page or ""):
+        raise RuntimeError("Fann ikkje meldingslista på Fjord1 si trafikkmeldingsside")
+    nodes = []
+    for block in page.split(MESSAGE_START)[1:]:
+        footer_match = FOOTER_RE.search(block)
+        footer = footer_match.group(1) if footer_match else ""
+        heading_match = HEADING_RE.search(block)
+        content_match = CONTENT_RE.search(block)
+        heading = html_to_text(heading_match.group(1)) if heading_match else ""
+        text = html_to_text(content_match.group(1)) if content_match else ""
+        if not heading and not text:
+            continue
+        nodes.append(
+            {
+                "id": live_message_id(heading, text),
+                "heading": heading,
+                "countyNumber": None,
+                "connectionNumber": None,
+                "date": page_date(html_to_text(footer)),
+                "content": text,
+                "importantMessage": False,
+                "validFrom": {},
+                "validTo": {},
             }
-        }
-    ).encode("utf-8")
+        )
+    return nodes
+
+
+def http_get(url: str, accept: str, timeout: int) -> str:
     req = urllib.request.Request(
-        REST_URL,
-        data=payload,
+        url,
         headers={
-            "Content-Type": "application/vnd.ez.api.ViewInput+json",
-            "Accept": "application/vnd.ez.api.View+json",
+            "Accept": accept,
             "User-Agent": "Fergeorakelet/1.0 (+https://github.com/teitrand/fergeruter)",
         },
-        method="POST",
     )
     with urllib.request.urlopen(req, timeout=timeout) as response:
-        body = json.loads(response.read().decode("utf-8"))
-    if body.get("ErrorMessage"):
-        message = body["ErrorMessage"].get("errorMessage") or body["ErrorMessage"]
-        raise RuntimeError(f"Fjord1 REST-feil: {message}")
-    view = body.get("View")
-    if not isinstance(view, dict) or not isinstance(view.get("Result"), dict):
-        raise RuntimeError("Uventa svar frå Fjord1 REST-viewet")
-    return view["Result"]
+        return response.read().decode("utf-8", errors="replace")
+
+
+def fetch_message_count(timeout: int) -> int | None:
+    """Talet på meldingar Fjord1 sjølv oppgir. None om teljaren ikkje svarar."""
+    try:
+        count = json.loads(http_get(COUNT_URL, "application/json", timeout)).get("count")
+    except (urllib.error.URLError, TimeoutError, ValueError, AttributeError):
+        return None
+    return count if isinstance(count, int) else None
 
 
 def fetch_messages(timeout: int = 30) -> list[dict]:
-    offset = 0
-    nodes: list[dict] = []
-    total: int | None = None
-    while offset < MAX_MESSAGES:
-        result = fetch_view_page(offset, timeout)
-        if total is None and isinstance(result.get("count"), int):
-            total = result["count"]
-        hits = _as_list((result.get("searchHits") or {}).get("searchHit"))
-        if not hits:
-            break
-        for hit in hits:
-            content = (hit.get("value") or {}).get("Content") if isinstance(hit, dict) else None
-            if not isinstance(content, dict) or content.get("_id") is None:
-                continue
-            nodes.append(normalize_node(node_from_content(content)))
-        offset += len(hits)
-        if total is not None and offset >= total:
-            break
-        if len(hits) < PAGE_SIZE:
-            break
-    return nodes
+    page = http_get(SOURCE_URL, "text/html", timeout)
+    nodes = nodes_from_page(page)
+    count = fetch_message_count(timeout)
+    if not nodes and count != 0:
+        raise RuntimeError(
+            "Fann ingen meldingar på Fjord1 si trafikkmeldingsside"
+            + (f", men Fjord1 oppgir {count}" if count else "")
+        )
+    if count is not None and len(nodes) < count:
+        raise RuntimeError(
+            f"Las {len(nodes)} meldingar frå Fjord1-sida, men Fjord1 oppgir {count}"
+        )
+    return [normalize_node(node) for node in nodes]
+
+
+CARRIED_FIELDS = ("id", "validFrom", "validTo", "countyNumber", "connectionNumber", "important")
+
+
+def carry_known_fields(fresh: list[dict], previous: list[dict] | None) -> list[dict]:
+    """Sida viser ikkje id, gyldig frå/til, fylke eller samband. Hald dei frå førre fil for same melding."""
+    known = {message_merge_key(msg): msg for msg in previous or [] if isinstance(msg, dict)}
+    out = []
+    for msg in fresh:
+        old = known.get(message_merge_key(msg))
+        if old:
+            msg = dict(msg)
+            for field in CARRIED_FIELDS:
+                if old.get(field) is not None and field in msg:
+                    msg[field] = old[field]
+        out.append(msg)
+    return out
 
 
 def compact_message_text(value: str | None) -> str:
@@ -586,7 +596,9 @@ def main() -> int:
     except (urllib.error.URLError, TimeoutError, RuntimeError, json.JSONDecodeError) as exc:
         print(f"Kunne ikkje hente trafikkmeldingar: {exc}", file=sys.stderr)
         return 1
-    messages = retain_held_messages(messages, read_previous_messages(output))
+    previous = read_previous_messages(output)
+    messages = carry_known_fields(messages, previous)
+    messages = retain_held_messages(messages, previous)
     payload = build_payload(messages)
     changed = write_if_changed(payload, output)
     if changed:
