@@ -293,146 +293,92 @@ class RouteModeTests(unittest.TestCase):
         )
 
 
-PAGE_FIXTURE = ROOT / "tests" / "fixtures" / "fjord1_trafikkmeldingar_2026-12-16.html"
-
-
-def fjord1_page(nodes: list[dict]) -> str:
-    """Bygg ei trafikkmeldingsside slik Fjord1 viser ho, frå nodar."""
-    blocks = []
+def rest_view(nodes: list[dict]) -> dict:
+    """Bygg eit Ibexa View-svar frå nodar på GraphQL-form."""
+    hits = []
     for node in nodes:
-        blocks.append(
-            '<div class="col-sm-6">'
-            '<div class="view-type view-type-standard traffic-message">'
-            '<div class="fjord1-alert fjord1-alert--warning">'
-            '<h3 class="fjord1-alert__header"><span class="ezstring-field">'
-            f'{node["heading"]}</span></h3>'
-            '<div class="fjord1-alert__content">'
-            f'<span class="ezstring-field">{node["content"]}</span>'
-            "</div>"
-            f'<div class="fjord1-alert__footer">{node["date"]}</div>'
-            "</div></div></div>"
+        mapping = {
+            "heading": node["heading"],
+            "county_number": node["countyNumber"],
+            "connection_number": node["connectionNumber"],
+            "date": node["date"],
+            "content": node["content"],
+            "important_message": node["importantMessage"],
+            "valid_from": node["validFrom"],
+            "valid_to": node["validTo"],
+        }
+        fields = [
+            {"fieldDefinitionIdentifier": ident, "fieldValue": value}
+            for ident, value in mapping.items()
+        ]
+        hits.append(
+            {
+                "value": {
+                    "Content": {
+                        "_id": node["contentId"],
+                        "CurrentVersion": {"Version": {"Fields": {"field": fields}}},
+                    }
+                }
+            }
         )
-    return (
-        '<html><body><div class="bm-block bm-trafficmessages bm-vt-default'
-        '  traffic-messages--list" >' + "".join(blocks) + "</div></body></html>"
-    )
-
-
-class FakeResponse:
-    def __init__(self, body: str):
-        self.body = body
-
-    def __enter__(self):
-        return self
-
-    def __exit__(self, *args):
-        return False
-
-    def read(self):
-        return self.body.encode("utf-8")
-
-
-def fake_fjord1(page: str, count: int | None):
-    """urlopen som svarar sida, og teljaren /traffic-message-count."""
-
-    def urlopen(req, timeout=None):
-        url = req.full_url if hasattr(req, "full_url") else req
-        if url == mod.COUNT_URL:
-            if count is None:
-                raise mod.urllib.error.URLError("nede")
-            return FakeResponse(json.dumps({"count": count}))
-        return FakeResponse(page)
-
-    return urlopen
+    search_hits = hits[0] if len(hits) == 1 else hits
+    return {
+        "View": {
+            "Result": {
+                "count": len(hits),
+                "searchHits": {"searchHit": search_hits},
+            }
+        }
+    }
 
 
 class FetchTests(unittest.TestCase):
-    def test_reads_saved_fjord1_page(self):
-        nodes = mod.nodes_from_page(PAGE_FIXTURE.read_text(encoding="utf-8"))
-        self.assertEqual(len(nodes), 5)
-        self.assertEqual(nodes[0]["heading"], "Jondal - Tørvikbygd")
+    def test_content_id_matches_former_graphql_id(self):
         self.assertEqual(
-            nodes[0]["content"],
-            "Rute 1026 Jondal - Tørvikbygd: Grunna transport av farleg last vert det "
-            "redusert kapasitet (maks. 12 passasjerar) på avgang 17.Des kl. 06.50 frå "
-            "Tørvikbygd. Mvh Fjord1 på vegner av Skyss.",
+            mod.content_id_to_message_id(21874418),
+            "RG9tYWluQ29udGVudDoyMTg3NDQxOA==",
         )
-        self.assertEqual(nodes[0]["date"], "16.12.2026 15:21")
-        self.assertEqual(nodes[4]["heading"], "Drag - Kjøpsvik")
-
-    def test_live_id_is_stable_and_prefixed(self):
-        first = mod.live_message_id("Jondal - Tørvikbygd", "Rute 1026: test")
-        self.assertEqual(first, mod.live_message_id("Jondal - Tørvikbygd", "Rute 1026:  test"))
-        self.assertTrue(first.startswith("live:"))
-
-    def test_page_without_message_list_is_an_error(self):
-        with self.assertRaises(RuntimeError):
-            mod.nodes_from_page("<html><body>Vedlikehald</body></html>")
 
     def test_fetch_writes_json(self):
-        page = fjord1_page(
+        payload = rest_view(
             [
                 {
+                    "contentId": 21870001,
                     "heading": "Standal-Trandal-Valderøya-Store Kalvøy",
-                    "date": "24.08.2026, kl. 12:46",
+                    "countyNumber": 15,
+                    "connectionNumber": 132,
+                    "date": "24.08.2026 12:46:06",
                     "content": "Rute 1136: normal drift.",
+                    "importantMessage": False,
+                    "validFrom": {"timestamp": 1787568366},
+                    "validTo": {"timestamp": 1787654704},
                 }
             ]
         )
 
+        class FakeResponse:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def read(self):
+                return json.dumps(payload).encode("utf-8")
+
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "trafikkmeldinger.json"
-            with patch.object(mod.urllib.request, "urlopen", side_effect=fake_fjord1(page, 1)):
+            with patch.object(mod.urllib.request, "urlopen", return_value=FakeResponse()):
                 with patch.object(sys, "argv", ["fetch_trafikkmeldinger.py", str(out)]):
                     self.assertEqual(mod.main(), 0)
             data = json.loads(out.read_text(encoding="utf-8"))
             self.assertEqual(len(data["messages"]), 1)
-            msg = data["messages"][0]
             self.assertEqual(
-                msg["id"],
-                mod.live_message_id(
-                    "Standal-Trandal-Valderøya-Store Kalvøy", "Rute 1136: normal drift."
-                ),
+                data["messages"][0]["id"], mod.content_id_to_message_id(21870001)
             )
-            self.assertTrue(msg["isRoute1136"])
-            self.assertEqual(msg["publishedAt"], "2026-08-24T12:46:00+02:00")
+            self.assertTrue(data["messages"][0]["isRoute1136"])
+            self.assertEqual(data["messages"][0]["connectionNumber"], 132)
             self.assertIn("fjord1.no", data["source"])
-
-    def test_fetch_fails_when_page_has_fewer_messages_than_fjord1_says(self):
-        page = fjord1_page([])
-        with patch.object(mod.urllib.request, "urlopen", side_effect=fake_fjord1(page, 3)):
-            with self.assertRaises(RuntimeError):
-                mod.fetch_messages()
-
-    def test_fetch_accepts_empty_list_when_fjord1_says_zero(self):
-        page = fjord1_page([])
-        with patch.object(mod.urllib.request, "urlopen", side_effect=fake_fjord1(page, 0)):
-            self.assertEqual(mod.fetch_messages(), [])
-
-    def test_known_fields_are_kept_from_previous_file(self):
-        fresh = [
-            {
-                "heading": "A",
-                "text": "B",
-                "id": "live:1",
-                "validTo": None,
-                "connectionNumber": None,
-            }
-        ]
-        previous = [
-            {
-                "heading": "A",
-                "text": "B",
-                "id": "RG9tYWluQ29udGVudDox",
-                "validTo": "2026-12-15T00:00:00+00:00",
-                "connectionNumber": 132,
-            }
-        ]
-        kept = mod.carry_known_fields(fresh, previous)[0]
-        self.assertEqual(kept["id"], "RG9tYWluQ29udGVudDox")
-        self.assertEqual(kept["validTo"], "2026-12-15T00:00:00+00:00")
-        self.assertEqual(kept["connectionNumber"], 132)
-        self.assertEqual(mod.carry_known_fields(fresh, [])[0]["id"], "live:1")
 
     def test_write_skipped_when_messages_unchanged(self):
         messages = [
@@ -490,15 +436,31 @@ class RetainHeldMessagesTests(unittest.TestCase):
         self.assertFalse(any(msg.get("routeMode") == "kombi" for msg in dropped))
 
     def test_fetch_keeps_previous_held_message(self):
-        page = fjord1_page(
+        payload = rest_view(
             [
                 {
+                    "contentId": 21870002,
                     "heading": "Oldeide-Måløy",
-                    "date": "18.09.2026, kl. 14:49",
+                    "countyNumber": 14,
+                    "connectionNumber": 669,
+                    "date": "18.09.2026 14:49:36",
                     "content": "Rute 1039: kansellerte avganger.",
+                    "importantMessage": False,
+                    "validFrom": {"timestamp": 1789738176},
+                    "validTo": {"timestamp": 1789822137},
                 }
             ]
         )
+
+        class FakeResponse:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def read(self):
+                return json.dumps(payload).encode("utf-8")
 
         class FrozenDateTime(datetime):
             @classmethod
@@ -529,7 +491,7 @@ class RetainHeldMessagesTests(unittest.TestCase):
                 json.dumps(mod.build_payload([extra]), ensure_ascii=False, indent=2) + "\n",
                 encoding="utf-8",
             )
-            with patch.object(mod.urllib.request, "urlopen", side_effect=fake_fjord1(page, 1)):
+            with patch.object(mod.urllib.request, "urlopen", return_value=FakeResponse()):
                 with patch.object(sys, "argv", ["fetch_trafikkmeldinger.py", str(out)]):
                     with patch.object(mod, "datetime", FrozenDateTime):
                         self.assertEqual(mod.main(), 0)
