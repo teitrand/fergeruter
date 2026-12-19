@@ -1,6 +1,6 @@
 {
   "keptDays": 7,
-  "updatedAt": "2026-12-19T13:07:43.793905+01:00",
+  "updatedAt": "2026-12-19T13:37:44.996224+01:00",
   "days": {
     "2026-12-13": [
       {
@@ -545,6 +545,15 @@
         "status": "skipped",
         "observedAt": "2026-12-19T09:07:45.540728+01:00",
         "skippedAt": "2026-12-19T09:07:45.540728+01:00"
+      },
+      {
+        "id": "MOR:ServiceJourney:1136_614_9150000037358386",
+        "from": "Store Kalvøy",
+        "to": "Valderøya",
+        "departure": "13:15:00",
+        "status": "booked",
+        "observedAt": "2026-12-19T13:12:10+01:00",
+        "evidence": "departed"
       }
     ]
   }
