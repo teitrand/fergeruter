@@ -1,6 +1,6 @@
 {
   "source": "https://www.fjord1.no/trafikkmeldingar",
-  "fetchedAt": "2026-12-19T13:30:38.556230+00:00",
+  "fetchedAt": "2026-12-19T17:47:15.207151+00:00",
   "messages": [
     {
       "id": "live:ff7aacaf",
@@ -133,26 +133,6 @@
       "connectionNumber": null,
       "important": false,
       "severity": "delay",
-      "isRoute1136": false,
-      "isLocal": false,
-      "isRouteControl": false,
-      "routeMode": "1136",
-      "routeWindow": null,
-      "activateAt": null,
-      "vessel": null,
-      "routeSwitch": null
-    },
-    {
-      "id": "live:7e3370f0",
-      "heading": "Mortavika-Arsvågen",
-      "text": "Rute 1130 Arsvågen - Mortavika: Grunna driftsproblem vert B-ruta frå og med tur frå Arsvågen kl. 19:00 og inntil vidare innstilt.",
-      "publishedAt": "2026-12-18T18:29:00+01:00",
-      "validFrom": null,
-      "validTo": null,
-      "countyNumber": null,
-      "connectionNumber": null,
-      "important": false,
-      "severity": "cancelled",
       "isRoute1136": false,
       "isLocal": false,
       "isRouteControl": false,
