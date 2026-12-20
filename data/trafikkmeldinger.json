@@ -1,6 +1,6 @@
 {
   "source": "https://www.fjord1.no/trafikkmeldingar",
-  "fetchedAt": "2026-12-20T17:56:31.249187+00:00",
+  "fetchedAt": "2026-12-20T20:54:47.179683+00:00",
   "messages": [
     {
       "id": "live:bdb758c2",
@@ -107,26 +107,6 @@
       "heading": "Mortavika-Arsvågen",
       "text": "Rute 1130 Arsvågen - Mortavika: På grunn av teknisk feil blir turen fra Mortavika kl. 09:30, innstilt. Fra kl. 10:00 utføres ordinær rute.",
       "publishedAt": "2026-12-20T08:43:00+01:00",
-      "validFrom": null,
-      "validTo": null,
-      "countyNumber": null,
-      "connectionNumber": null,
-      "important": false,
-      "severity": "cancelled",
-      "isRoute1136": false,
-      "isLocal": false,
-      "isRouteControl": false,
-      "routeMode": "1136",
-      "routeWindow": null,
-      "activateAt": null,
-      "vessel": null,
-      "routeSwitch": null
-    },
-    {
-      "id": "live:3c4d5121",
-      "heading": "Mortavika-Arsvågen",
-      "text": "Rute 1130 Arsvågen - Mortavika: På grunn av teknisk feil blir sambandet betjent med ei ferje. Det blir utført rute fra Arsvågen på hver hele time og Mortavika på hver halvtime. I tillegg blir turen som skulle gått kl. fra Arsvågen kl. 23:30 innstilt. Deretter ordinær rute fra midnatt.",
-      "publishedAt": "2026-12-19T21:18:00+01:00",
       "validFrom": null,
       "validTo": null,
       "countyNumber": null,
