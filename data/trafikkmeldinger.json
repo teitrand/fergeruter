@@ -1,6 +1,6 @@
 {
   "source": "https://www.fjord1.no/trafikkmeldingar",
-  "fetchedAt": "2026-12-19T23:23:03.490751+00:00",
+  "fetchedAt": "2026-12-20T07:39:27.797082+00:00",
   "messages": [
     {
       "id": "live:3c4d5121",
@@ -67,26 +67,6 @@
       "heading": "Jektavik - Nordhuglo - Hodnanes",
       "text": "Rute 1033 Jektevik - Nordhuglo - Hodnanes: På grunn av ambulanse oppdrag er det inntil videre rute avvik i sanmbandet. Mvh Fjord1 på vegner av Skyss.",
       "publishedAt": "2026-12-19T09:44:00+01:00",
-      "validFrom": null,
-      "validTo": null,
-      "countyNumber": null,
-      "connectionNumber": null,
-      "important": false,
-      "severity": "info",
-      "isRoute1136": false,
-      "isLocal": false,
-      "isRouteControl": false,
-      "routeMode": "1136",
-      "routeWindow": null,
-      "activateAt": null,
-      "vessel": null,
-      "routeSwitch": null
-    },
-    {
-      "id": "live:e6df56ed",
-      "heading": "Mortavika-Arsvågen",
-      "text": "Rute 1130 Arsvågen - Mortavika: Fra kl. 09:00 og inntil videre blir det avganger hver hele- og halvtime fra Arsvågen og fra Mortavika.",
-      "publishedAt": "2026-12-19T08:04:00+01:00",
       "validFrom": null,
       "validTo": null,
       "countyNumber": null,
