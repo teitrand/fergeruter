@@ -1,6 +1,6 @@
 {
   "keptDays": 7,
-  "updatedAt": "2026-12-22T06:37:56.330724+01:00",
+  "updatedAt": "2026-12-22T07:07:45.770539+01:00",
   "days": {
     "2026-12-16": [
       {
@@ -383,6 +383,25 @@
         "skippedAt": "2026-12-21T17:07:45.323405+01:00"
       }
     ],
-    "2026-12-22": []
+    "2026-12-22": [
+      {
+        "id": "MOR:ServiceJourney:1136_102_9150000047474169",
+        "from": "Standal",
+        "to": "Trandal",
+        "departure": "06:45:00",
+        "status": "gått",
+        "observedAt": "2026-12-22T06:45:02+01:00",
+        "evidence": "departed"
+      },
+      {
+        "id": "MOR:ServiceJourney:1136_101_9150000046366323",
+        "from": "Trandal",
+        "to": "Standal",
+        "departure": "07:05:00",
+        "status": "booked",
+        "observedAt": "2026-12-22T07:06:28+01:00",
+        "evidence": "departed"
+      }
+    ]
   }
 }
