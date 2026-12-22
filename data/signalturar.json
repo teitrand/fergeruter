@@ -1,90 +1,7 @@
 {
   "keptDays": 7,
-  "updatedAt": "2026-12-21T22:37:54.133720+01:00",
+  "updatedAt": "2026-12-22T03:38:08.287033+01:00",
   "days": {
-    "2026-12-15": [
-      {
-        "id": "MOR:ServiceJourney:1136_102_9150000047474169",
-        "from": "Standal",
-        "to": "Trandal",
-        "departure": "06:45:00",
-        "status": "gått",
-        "observedAt": "2026-12-15T06:44:59+01:00",
-        "evidence": "departed"
-      },
-      {
-        "id": "MOR:ServiceJourney:1136_101_9150000046366323",
-        "from": "Trandal",
-        "to": "Standal",
-        "departure": "07:05:00",
-        "status": "booked",
-        "observedAt": "2026-12-15T07:05:40+01:00",
-        "evidence": "departed"
-      },
-      {
-        "id": "MOR:ServiceJourney:1136_108_9150000046319006",
-        "from": "Sæbø",
-        "to": "Skår",
-        "departure": "08:35:00",
-        "status": "skipped",
-        "observedAt": "2026-12-15T08:37:42.449628+01:00",
-        "skippedAt": "2026-12-15T08:37:42.449628+01:00"
-      },
-      {
-        "id": "MOR:ServiceJourney:1136_105_9150000046318624",
-        "from": "Skår",
-        "to": "Sæbø",
-        "departure": "08:55:00",
-        "status": "skipped",
-        "observedAt": "2026-12-15T08:37:42.449628+01:00",
-        "skippedAt": "2026-12-15T08:37:42.449628+01:00"
-      },
-      {
-        "id": "MOR:ServiceJourney:1136_107_9150000046366613",
-        "from": "Sæbø",
-        "to": "Trandal",
-        "departure": "09:20:00",
-        "status": "booked",
-        "observedAt": "2026-12-15T09:20:10+01:00",
-        "evidence": "departed"
-      },
-      {
-        "id": "MOR:ServiceJourney:1136_120_9150000047476409",
-        "from": "Trandal",
-        "to": "Sæbø",
-        "departure": "16:25:00",
-        "status": "booked",
-        "observedAt": "2026-12-15T16:24:59+01:00",
-        "evidence": "departed"
-      },
-      {
-        "id": "MOR:ServiceJourney:1136_122_9150000046319029",
-        "from": "Sæbø",
-        "to": "Skår",
-        "departure": "16:50:00",
-        "status": "skipped",
-        "observedAt": "2026-12-15T17:07:43.319503+01:00",
-        "skippedAt": "2026-12-15T17:07:43.319503+01:00"
-      },
-      {
-        "id": "MOR:ServiceJourney:1136_119_9150000046318704",
-        "from": "Skår",
-        "to": "Sæbø",
-        "departure": "17:10:00",
-        "status": "skipped",
-        "observedAt": "2026-12-15T17:07:43.319503+01:00",
-        "skippedAt": "2026-12-15T17:07:43.319503+01:00"
-      },
-      {
-        "id": "MOR:ServiceJourney:1136_128_9150000047474268",
-        "from": "Standal",
-        "to": "Trandal",
-        "departure": "20:00:00",
-        "status": "booked",
-        "observedAt": "2026-12-15T19:56:33+01:00",
-        "evidence": "departed"
-      }
-    ],
     "2026-12-16": [
       {
         "id": "MOR:ServiceJourney:1136_103_9150000048258633",
@@ -465,6 +382,7 @@
         "observedAt": "2026-12-21T17:07:45.323405+01:00",
         "skippedAt": "2026-12-21T17:07:45.323405+01:00"
       }
-    ]
+    ],
+    "2026-12-22": []
   }
 }
