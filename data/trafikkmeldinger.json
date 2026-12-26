@@ -1,7 +1,27 @@
 {
   "source": "https://www.fjord1.no/trafikkmeldingar",
-  "fetchedAt": "2026-12-26T15:40:12.436456+00:00",
+  "fetchedAt": "2026-12-26T19:41:28.483024+00:00",
   "messages": [
+    {
+      "id": "live:302f052d",
+      "heading": "Hufthamar - Krokeide",
+      "text": "Rute 1022 Hufthamar - Krokeide: Presisering julerute: Natt til søndag 27 desember utføres ikke følgende avganger: 00:10 og 01:50 fra Hufthamar og 01:00 og 02:40 fra Krokeide. Første tur søndag 27.12 er 07:25 fra Hufthamar. Mvh Fjord1 på vegner av Skyss.",
+      "publishedAt": "2026-12-26T18:44:00+01:00",
+      "validFrom": null,
+      "validTo": null,
+      "countyNumber": null,
+      "connectionNumber": null,
+      "important": false,
+      "severity": "info",
+      "isRoute1136": false,
+      "isLocal": false,
+      "isRouteControl": false,
+      "routeMode": "1136",
+      "routeWindow": null,
+      "activateAt": null,
+      "vessel": null,
+      "routeSwitch": null
+    },
     {
       "id": "live:3425aacc",
       "heading": "Rysjedalsvika-Rutledal-Krakhella",
