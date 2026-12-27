@@ -1,6 +1,6 @@
 {
   "source": "https://api.entur.io/journey-planner/v3/graphql",
-  "fetchedAt": "2026-12-26T11:07:11.932939+00:00",
+  "fetchedAt": "2026-12-27T11:16:52.420878+00:00",
   "hub": "Festøya",
   "roadTo": "Standal",
   "driveMinutes": 14,
@@ -30,7 +30,6 @@
       "2027-05-22"
     ],
     "2": [
-      "2026-12-25",
       "2026-12-26",
       "2026-12-27",
       "2027-01-01",
@@ -164,7 +163,8 @@
       "2027-05-24",
       "2027-05-25",
       "2027-05-26",
-      "2027-05-27"
+      "2027-05-27",
+      "2027-05-28"
     ],
     "4": [
       "2027-01-02",
@@ -192,38 +192,6 @@
       "2027-05-15"
     ],
     "6": [
-      "2026-12-26",
-      "2026-12-27",
-      "2027-01-01",
-      "2027-01-03",
-      "2027-01-10",
-      "2027-01-17",
-      "2027-01-24",
-      "2027-01-31",
-      "2027-02-07",
-      "2027-02-14",
-      "2027-02-21",
-      "2027-02-28",
-      "2027-03-07",
-      "2027-03-14",
-      "2027-03-21",
-      "2027-03-25",
-      "2027-03-26",
-      "2027-03-28",
-      "2027-03-29",
-      "2027-04-04",
-      "2027-04-11",
-      "2027-04-18",
-      "2027-04-25",
-      "2027-05-01",
-      "2027-05-02",
-      "2027-05-06",
-      "2027-05-09",
-      "2027-05-16",
-      "2027-05-17",
-      "2027-05-23"
-    ],
-    "7": [
       "2027-01-02",
       "2027-01-09",
       "2027-01-16",
@@ -245,11 +213,11 @@
       "2027-05-15",
       "2027-05-22"
     ],
-    "8": [
+    "7": [
       "2027-03-27",
       "2027-05-15"
     ],
-    "9": [
+    "8": [
       "2027-01-05",
       "2027-01-06",
       "2027-01-07",
@@ -338,7 +306,8 @@
       "2027-05-24",
       "2027-05-25",
       "2027-05-26",
-      "2027-05-27"
+      "2027-05-27",
+      "2027-05-28"
     ]
   },
   "lines": [
@@ -1743,14 +1712,14 @@
           "to": "Solavågen",
           "departure": "18:40:00",
           "arrival": "19:00:00",
-          "cal": "6"
+          "cal": "2"
         },
         {
           "from": "Festøya",
           "to": "Solavågen",
           "departure": "18:40:00",
           "arrival": "19:00:00",
-          "cal": "7"
+          "cal": "6"
         },
         {
           "from": "Solavågen",
@@ -1799,6 +1768,13 @@
           "to": "Festøya",
           "departure": "19:10:00",
           "arrival": "19:30:00",
+          "cal": "2"
+        },
+        {
+          "from": "Solavågen",
+          "to": "Festøya",
+          "departure": "19:10:00",
+          "arrival": "19:30:00",
           "cal": "6"
         },
         {
@@ -1806,13 +1782,6 @@
           "to": "Festøya",
           "departure": "19:10:00",
           "arrival": "19:30:00",
-          "cal": "7"
-        },
-        {
-          "from": "Solavågen",
-          "to": "Festøya",
-          "departure": "19:10:00",
-          "arrival": "19:30:00",
           "cal": "3"
         },
         {
@@ -1820,14 +1789,14 @@
           "to": "Solavågen",
           "departure": "19:40:00",
           "arrival": "20:00:00",
-          "cal": "6"
+          "cal": "2"
         },
         {
           "from": "Festøya",
           "to": "Solavågen",
           "departure": "19:40:00",
           "arrival": "20:00:00",
-          "cal": "7"
+          "cal": "6"
         },
         {
           "from": "Festøya",
@@ -1883,7 +1852,7 @@
           "to": "Festøya",
           "departure": "20:10:00",
           "arrival": "20:30:00",
-          "cal": "6"
+          "cal": "2"
         },
         {
           "from": "Solavågen",
@@ -1897,7 +1866,7 @@
           "to": "Festøya",
           "departure": "20:10:00",
           "arrival": "20:30:00",
-          "cal": "7"
+          "cal": "6"
         },
         {
           "from": "Festøya",
@@ -1911,14 +1880,14 @@
           "to": "Solavågen",
           "departure": "20:40:00",
           "arrival": "21:00:00",
-          "cal": "6"
+          "cal": "2"
         },
         {
           "from": "Festøya",
           "to": "Solavågen",
           "departure": "20:40:00",
           "arrival": "21:00:00",
-          "cal": "7"
+          "cal": "6"
         },
         {
           "from": "Solavågen",
@@ -1967,7 +1936,7 @@
           "to": "Festøya",
           "departure": "21:10:00",
           "arrival": "21:30:00",
-          "cal": "7"
+          "cal": "6"
         },
         {
           "from": "Solavågen",
@@ -1981,7 +1950,14 @@
           "to": "Festøya",
           "departure": "21:10:00",
           "arrival": "21:30:00",
-          "cal": "6"
+          "cal": "2"
+        },
+        {
+          "from": "Festøya",
+          "to": "Solavågen",
+          "departure": "21:40:00",
+          "arrival": "22:00:00",
+          "cal": "2"
         },
         {
           "from": "Festøya",
@@ -1989,13 +1965,6 @@
           "departure": "21:40:00",
           "arrival": "22:00:00",
           "cal": "6"
-        },
-        {
-          "from": "Festøya",
-          "to": "Solavågen",
-          "departure": "21:40:00",
-          "arrival": "22:00:00",
-          "cal": "7"
         },
         {
           "from": "Festøya",
@@ -2051,14 +2020,14 @@
           "to": "Festøya",
           "departure": "22:10:00",
           "arrival": "22:30:00",
-          "cal": "7"
+          "cal": "6"
         },
         {
           "from": "Solavågen",
           "to": "Festøya",
           "departure": "22:10:00",
           "arrival": "22:30:00",
-          "cal": "6"
+          "cal": "2"
         },
         {
           "from": "Solavågen",
@@ -2079,14 +2048,14 @@
           "to": "Solavågen",
           "departure": "22:40:00",
           "arrival": "23:00:00",
-          "cal": "6"
+          "cal": "2"
         },
         {
           "from": "Festøya",
           "to": "Solavågen",
           "departure": "22:40:00",
           "arrival": "23:00:00",
-          "cal": "8"
+          "cal": "7"
         },
         {
           "from": "Solavågen",
@@ -2135,14 +2104,14 @@
           "to": "Festøya",
           "departure": "23:10:00",
           "arrival": "23:30:00",
-          "cal": "6"
+          "cal": "2"
         },
         {
           "from": "Solavågen",
           "to": "Festøya",
           "departure": "23:10:00",
           "arrival": "23:30:00",
-          "cal": "8"
+          "cal": "7"
         },
         {
           "from": "Solavågen",
@@ -2266,7 +2235,7 @@
           "to": "Festøya",
           "departure": "10:00:00",
           "arrival": "10:25:00",
-          "cal": "6"
+          "cal": "2"
         },
         {
           "from": "Hundeidvik",
@@ -2294,14 +2263,14 @@
           "to": "Hundeidvik",
           "departure": "10:30:00",
           "arrival": "10:55:00",
-          "cal": "6"
+          "cal": "2"
         },
         {
           "from": "Hundeidvik",
           "to": "Festøya",
           "departure": "11:00:00",
           "arrival": "11:25:00",
-          "cal": "6"
+          "cal": "2"
         },
         {
           "from": "Hundeidvik",
@@ -2329,7 +2298,7 @@
           "to": "Hundeidvik",
           "departure": "11:30:00",
           "arrival": "11:55:00",
-          "cal": "6"
+          "cal": "2"
         },
         {
           "from": "Festøya",
@@ -2343,7 +2312,7 @@
           "to": "Festøya",
           "departure": "13:00:00",
           "arrival": "13:25:00",
-          "cal": "6"
+          "cal": "2"
         },
         {
           "from": "Hundeidvik",
@@ -2371,7 +2340,7 @@
           "to": "Hundeidvik",
           "departure": "13:30:00",
           "arrival": "13:55:00",
-          "cal": "6"
+          "cal": "2"
         },
         {
           "from": "Festøya",
@@ -2385,7 +2354,7 @@
           "to": "Festøya",
           "departure": "14:00:00",
           "arrival": "14:25:00",
-          "cal": "6"
+          "cal": "2"
         },
         {
           "from": "Hundeidvik",
@@ -2399,14 +2368,14 @@
           "to": "Festøya",
           "departure": "14:00:00",
           "arrival": "14:23:00",
-          "cal": "7"
+          "cal": "6"
         },
         {
           "from": "Festøya",
           "to": "Hundeidvik",
           "departure": "14:30:00",
           "arrival": "14:53:00",
-          "cal": "7"
+          "cal": "6"
         },
         {
           "from": "Festøya",
@@ -2420,7 +2389,7 @@
           "to": "Hundeidvik",
           "departure": "14:30:00",
           "arrival": "14:55:00",
-          "cal": "6"
+          "cal": "2"
         },
         {
           "from": "Hundeidvik",
@@ -2434,28 +2403,28 @@
           "to": "Festøya",
           "departure": "15:00:00",
           "arrival": "15:25:00",
-          "cal": "6"
+          "cal": "2"
         },
         {
           "from": "Hundeidvik",
           "to": "Festøya",
           "departure": "15:00:00",
           "arrival": "15:23:00",
-          "cal": "7"
+          "cal": "6"
         },
         {
           "from": "Festøya",
           "to": "Hundeidvik",
           "departure": "15:30:00",
           "arrival": "15:53:00",
-          "cal": "7"
+          "cal": "6"
         },
         {
           "from": "Festøya",
           "to": "Hundeidvik",
           "departure": "15:30:00",
           "arrival": "15:55:00",
-          "cal": "6"
+          "cal": "2"
         },
         {
           "from": "Festøya",
@@ -2476,28 +2445,28 @@
           "to": "Festøya",
           "departure": "16:00:00",
           "arrival": "16:25:00",
-          "cal": "6"
+          "cal": "2"
         },
         {
           "from": "Hundeidvik",
           "to": "Festøya",
           "departure": "16:00:00",
           "arrival": "16:23:00",
-          "cal": "7"
+          "cal": "6"
         },
         {
           "from": "Festøya",
           "to": "Hundeidvik",
           "departure": "16:30:00",
           "arrival": "16:53:00",
-          "cal": "7"
+          "cal": "6"
         },
         {
           "from": "Festøya",
           "to": "Hundeidvik",
           "departure": "16:30:00",
           "arrival": "16:55:00",
-          "cal": "6"
+          "cal": "2"
         },
         {
           "from": "Festøya",
@@ -2518,28 +2487,28 @@
           "to": "Festøya",
           "departure": "17:00:00",
           "arrival": "17:25:00",
-          "cal": "6"
+          "cal": "2"
         },
         {
           "from": "Hundeidvik",
           "to": "Festøya",
           "departure": "17:00:00",
           "arrival": "17:23:00",
-          "cal": "7"
+          "cal": "6"
         },
         {
           "from": "Festøya",
           "to": "Hundeidvik",
           "departure": "17:20:00",
           "arrival": "17:43:00",
-          "cal": "7"
+          "cal": "6"
         },
         {
           "from": "Festøya",
           "to": "Hundeidvik",
           "departure": "17:30:00",
           "arrival": "17:55:00",
-          "cal": "6"
+          "cal": "2"
         },
         {
           "from": "Festøya",
@@ -2553,7 +2522,7 @@
           "to": "Festøya",
           "departure": "18:00:00",
           "arrival": "18:25:00",
-          "cal": "6"
+          "cal": "2"
         },
         {
           "from": "Hundeidvik",
@@ -2574,7 +2543,7 @@
           "to": "Hundeidvik",
           "departure": "18:25:00",
           "arrival": "18:50:00",
-          "cal": "6"
+          "cal": "2"
         },
         {
           "from": "Hundeidvik",
@@ -2588,7 +2557,7 @@
           "to": "Festøya",
           "departure": "18:45:00",
           "arrival": "19:05:00",
-          "cal": "6"
+          "cal": "2"
         },
         {
           "from": "Festøya",
@@ -2602,7 +2571,7 @@
           "to": "Hundeidvik",
           "departure": "19:05:00",
           "arrival": "19:30:00",
-          "cal": "6"
+          "cal": "2"
         }
       ]
     },
@@ -2621,42 +2590,42 @@
           "to": "Leknes",
           "departure": "08:10:00",
           "arrival": "08:25:00",
-          "cal": "9"
+          "cal": "8"
         },
         {
           "from": "Leknes",
           "to": "Øye",
           "departure": "08:30:00",
           "arrival": "08:45:00",
-          "cal": "9"
+          "cal": "8"
         },
         {
           "from": "Øye",
           "to": "Leknes",
           "departure": "14:45:00",
           "arrival": "15:00:00",
-          "cal": "9"
+          "cal": "8"
         },
         {
           "from": "Leknes",
           "to": "Øye",
           "departure": "15:00:00",
           "arrival": "15:15:00",
-          "cal": "9"
+          "cal": "8"
         },
         {
           "from": "Øye",
           "to": "Leknes",
           "departure": "16:30:00",
           "arrival": "16:45:00",
-          "cal": "9"
+          "cal": "8"
         },
         {
           "from": "Leknes",
           "to": "Øye",
           "departure": "16:45:00",
           "arrival": "17:00:00",
-          "cal": "9"
+          "cal": "8"
         }
       ]
     }
