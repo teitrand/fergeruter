@@ -1,6 +1,6 @@
 {
   "keptDays": 7,
-  "updatedAt": "2026-12-29T20:07:46.307636+01:00",
+  "updatedAt": "2026-12-29T20:37:46.474191+01:00",
   "days": {
     "2026-12-23": [
       {
@@ -345,6 +345,15 @@
         "status": "skipped",
         "observedAt": "2026-12-29T17:08:00.042424+01:00",
         "skippedAt": "2026-12-29T17:08:00.042424+01:00"
+      },
+      {
+        "id": "MOR:ServiceJourney:1136_128_9150000047474268",
+        "from": "Standal",
+        "to": "Trandal",
+        "departure": "20:00:00",
+        "status": "booked",
+        "observedAt": "2026-12-29T19:58:26+01:00",
+        "evidence": "departed"
       }
     ]
   }
